@@ -1,59 +1,71 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Laravel OCR Project
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A powerful and simple Optical Character Recognition (OCR) application built with Laravel 12. This project allows users to upload images and PDF files to extract text content efficiently.
 
-## About Laravel
+## Features
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- **Image OCR**: Extract text from images (JPEG, PNG, JPG) using Tesseract OCR.
+- **PDF Text Extraction**:
+    - **Digital PDFs**: Direct text extraction for near-instant results.
+    - **Scanned PDFs**: Fallback to OCR for images embedded within PDFs.
+- **Modern UI**: Clean and responsive interface built with Tailwind CSS.
+- **Advanced Uploads**: Supports Drag & Drop and Image Pasting (Ctrl+V).
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Libraries & Technologies Used
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### Backend
+- **[Laravel 12](https://laravel.com/)**: The world's most popular PHP framework for web artisans.
+- **[Tesseract OCR for PHP](https://github.com/thiagoalessio/tesseract-ocr-php)**: A wrapper for the Tesseract OCR engine.
+- **[PdfParser](https://github.com/smalot/pdfparser)**: A standalone PHP library to extract text from PDF files.
 
-## Learning Laravel
+### Frontend
+- **[Tailwind CSS](https://tailwindcss.com/)**: A utility-first CSS framework for rapid UI development (integrated via CDN).
+- **Native JavaScript**: Used for drag-and-drop and clipboard (paste) functionality.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+## Prerequisites
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+To run this project, you must have the following installed on your system:
 
-## Laravel Sponsors
+1.  **PHP 8.2+**
+2.  **Composer**
+3.  **Tesseract OCR Engine**:
+    - **Windows**: Install from [UB-Mannheim](https://github.com/UB-Mannheim/tesseract/wiki).
+    - **Linux**: `sudo apt install tesseract-ocr`
+    - **macOS**: `brew install tesseract`
+4.  **Ghostscript** (Required for processing scanned PDFs):
+    - **Windows**: Install from [Ghostscript.com](https://ghostscript.com/releases/gsdnld.html).
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## Installation
 
-### Premium Partners
+1.  Clone the repository:
+    ```bash
+    git clone <repository-url>
+    cd laravel-ocr
+    ```
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+2.  Install dependencies:
+    ```bash
+    composer install
+    ```
 
-## Contributing
+3.  Configure environment:
+    - Copy `.env.example` to `.env`.
+    - Generate application key: `php artisan key:generate`.
+    - **Important**: Update the Tesseract executable path in `app/Http/Controllers/OCRController.php` to match your system installation.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+4.  Run migrations:
+    ```bash
+    php artisan migrate
+    ```
 
-## Code of Conduct
+5.  Start the development server:
+    ```bash
+    php artisan serve
+    ```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Usage
 
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+1.  Open your browser to `http://localhost:8000`.
+2.  Upload an image or PDF file using the drag-and-drop zone or the browse button.
+3.  Click **Scan Image** to process the file.
+4.  View the extracted text on the results page.
