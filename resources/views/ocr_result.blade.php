@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <title>OCR Result</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="min-h-screen bg-gradient-to-br from-slate-100 to-slate-200 flex items-center justify-center">
 

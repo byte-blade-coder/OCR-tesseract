@@ -10,6 +10,7 @@ A powerful and simple Optical Character Recognition (OCR) application built with
     - **Scanned PDFs**: Fallback to OCR for images embedded within PDFs.
 - **Modern UI**: Clean and responsive interface built with Tailwind CSS.
 - **Advanced Uploads**: Supports Drag & Drop and Image Pasting (Ctrl+V).
+- **100% Offline**: All processing is done locally on your machine. No data is sent to external APIs.
 
 ## Libraries & Technologies Used
 
@@ -19,7 +20,7 @@ A powerful and simple Optical Character Recognition (OCR) application built with
 - **[PdfParser](https://github.com/smalot/pdfparser)**: A standalone PHP library to extract text from PDF files.
 
 ### Frontend
-- **[Tailwind CSS](https://tailwindcss.com/)**: A utility-first CSS framework for rapid UI development (integrated via CDN).
+- **[Tailwind CSS](https://tailwindcss.com/)**: A utility-first CSS framework for rapid UI development.
 - **Native JavaScript**: Used for drag-and-drop and clipboard (paste) functionality.
 
 ## Prerequisites
